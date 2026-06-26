@@ -1,0 +1,80 @@
+/* Main Container */
+.about-container {
+  text-align: center;
+  padding: 30px 20px 60px;
+}
+
+/* Gradient text for AI */
+.gradient-text {
+  background: linear-gradient(to right, #60a5fa, #22d3ee);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Main heading */
+.card-text {
+  margin-bottom: 8px;
+  font-size: 3rem;
+  font-weight: 700;
+  color: white;
+}
+
+/* Subtitle */
+.subtitle {
+  margin-bottom: 40px;
+  color: #d1d5db;
+  font-weight: 500;
+}
+
+/* Mission & Vision cards */
+.feature-card {
+  background-color: #0d1b45;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  color: white;
+  padding: 20px;
+  min-height: 320px;
+  transition: transform 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+}
+
+.feature-card h2 {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+
+.feature-card h3 {
+  color: #38bdf8;
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.feature-card p {
+  color: #d1d5db;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+/* Who Is It For section */
+.who-section {
+  margin-top: 50px;
+  text-align: center;
+}
+
+.who-section h3 {
+  color: white;
+  font-size: 2rem;
+  margin-bottom: 15px;
+}
+
+.who-section p {
+  color: #cbd5e1;
+  font-size: 1.1rem;
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.8;
+}
