@@ -1,0 +1,197 @@
+/* Main Container */
+.about-container {
+  text-align: center;
+  padding: 30px 20px 60px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Main heading */
+.card-text {
+  margin-bottom: 8px;
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+}
+
+/* Subtitle */
+.subtitle {
+  margin-bottom: 30px;
+  color: var(--text-muted);
+  font-weight: 500;
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ---------- Stats strip ---------- */
+.about-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin: 0 auto 40px;
+  padding: 1.1rem 1.4rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  max-width: 720px;
+}
+
+.about-stat {
+  display: flex;
+  flex-direction: column;
+  min-width: 130px;
+  padding: 0.4rem 0.6rem;
+}
+
+.about-stat-value {
+  font-family: var(--font-mono);
+  font-size: 1.4rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.about-stat-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Story ---------- */
+.about-story {
+  max-width: 720px;
+  margin: 0 auto 40px;
+  color: #d1d5db;
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+/* Mission & Vision cards */
+.feature-card {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  color: white;
+  padding: 20px;
+  min-height: 260px;
+  transition: transform 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+}
+
+.feature-card h2 {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+
+.feature-card h3 {
+  color: var(--accent-cyan);
+  margin-bottom: 15px;
+  font-weight: 700;
+  font-family: var(--font-display);
+}
+
+.feature-card p {
+  color: #d1d5db;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+/* ---------- How it works ---------- */
+.how-section {
+  margin-top: 60px;
+}
+
+.how-section h3 {
+  color: var(--text-primary);
+  font-size: 2rem;
+  font-family: var(--font-display);
+  margin-bottom: 30px;
+}
+
+.how-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+.how-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.6rem 1.3rem;
+  text-align: left;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.how-card:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+  transform: translateY(-3px);
+}
+
+.how-index {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  opacity: 0.6;
+}
+
+.how-icon {
+  font-size: 1.9rem;
+  margin-bottom: 0.7rem;
+}
+
+.how-card h5 {
+  font-family: var(--font-display);
+  color: var(--text-primary);
+  margin-bottom: 0.4rem;
+}
+
+.how-card p {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Who Is It For section */
+.who-section {
+  margin-top: 60px;
+  text-align: center;
+}
+
+.who-section h3 {
+  color: var(--text-primary);
+  font-size: 2rem;
+  font-family: var(--font-display);
+  margin-bottom: 15px;
+}
+
+.who-section p {
+  color: #cbd5e1;
+  font-size: 1.1rem;
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.8;
+}
+
+/* ---------- CTA ---------- */
+.about-cta {
+  margin-top: 50px;
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}

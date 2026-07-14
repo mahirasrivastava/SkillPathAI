@@ -1,0 +1,514 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap");
+
+/* ---------- Tokens (matched to SkillPath AI design system) ---------- */
+.profile-page {
+  --bg: #0a1230;
+  --bg-elevated: #0f1b40;
+  --surface: #121f4a;
+  --surface-hover: #17275a;
+  --border: rgba(255, 255, 255, 0.08);
+  --text-primary: #f3f6fc;
+  --text-muted: #8b98c4;
+  --accent-blue: #3b6fed;
+  --accent-cyan: #22d3ee;
+  --accent-amber: #f5b85c;
+  --accent-green: #34d399;
+
+  --font-display: "Space Grotesk", "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  background:
+    radial-gradient(circle at 80% 5%, rgba(34, 211, 238, 0.14), transparent 42%),
+    radial-gradient(circle at 10% 15%, rgba(59, 111, 237, 0.16), transparent 45%),
+    var(--bg);
+  min-height: 100vh;
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+.profile-page * {
+  box-sizing: border-box;
+}
+
+/* ---------- Navbar (shared look) ---------- */
+.profile-page .navbar {
+  padding: 1.1rem 0;
+  background: transparent;
+  border-bottom: 1px solid var(--border);
+}
+
+.profile-page .navbar-brand {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  color: var(--text-primary) !important;
+}
+
+.profile-page .gradient-text {
+  background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.profile-page .btn {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.88rem;
+  border-radius: 10px;
+  padding: 0.5rem 1.1rem;
+  transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease;
+  border: 1px solid transparent;
+}
+
+.profile-page .btn:active {
+  transform: scale(0.97);
+}
+
+.profile-page .btn-outline-light {
+  border-color: var(--border);
+  color: var(--text-primary);
+  background: transparent;
+}
+
+.profile-page .btn-outline-light:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.profile-page .btn-primary {
+  background: linear-gradient(90deg, var(--accent-blue), #5b8def);
+  color: #fff;
+  white-space: nowrap;
+}
+
+.profile-page .btn-primary:hover {
+  opacity: 0.9;
+}
+
+.profile-loading {
+  padding: 6rem 0;
+  text-align: center;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+}
+
+/* ---------- Content shell ---------- */
+.profile-content {
+  padding-top: 2.5rem;
+  padding-bottom: 4rem;
+  max-width: 1180px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+/* ---------- Hero ---------- */
+.profile-hero {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  padding: 1.8rem;
+  flex-wrap: wrap;
+}
+
+.profile-avatar {
+  width: 76px;
+  height: 76px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: #052430;
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+}
+
+.profile-hero-info {
+  flex: 1;
+  min-width: 220px;
+}
+
+.profile-hero-info h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.5rem;
+}
+
+.profile-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  margin-bottom: 0.7rem;
+}
+
+.profile-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+}
+
+.profile-tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.profile-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+}
+
+.profile-hero-cta {
+  align-self: center;
+}
+
+/* ---------- Stat strip (reuses dashboard signature element) ---------- */
+.stat-path {
+  display: flex;
+  align-items: center;
+  margin-top: 1.5rem;
+  padding: 1.1rem 1.4rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow-x: auto;
+}
+
+.stat-node {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex: 1;
+  min-width: 150px;
+  position: relative;
+  padding-right: 1rem;
+}
+
+.stat-node-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-cyan);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+}
+
+.stat-node-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.stat-node-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.stat-node-value {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 1.02rem;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stat-connector {
+  position: absolute;
+  right: -1px;
+  top: 50%;
+  width: 1px;
+  height: 26px;
+  transform: translateY(-50%);
+  background-image: linear-gradient(
+    to bottom,
+    var(--border) 0,
+    var(--border) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+}
+
+/* ---------- Bento grid ---------- */
+.profile-bento {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  grid-template-areas:
+    "badges roadmap"
+    "badges account";
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  align-items: start;
+}
+
+.profile-badges-card {
+  grid-area: badges;
+}
+
+.profile-roadmap-card {
+  grid-area: roadmap;
+}
+
+.profile-account-card {
+  grid-area: account;
+}
+
+.dashboard-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.6rem;
+  transition: border-color 0.15s ease;
+}
+
+.dashboard-card:hover {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  gap: 0.5rem;
+}
+
+.card-heading h5 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  margin: 0;
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+}
+
+/* ---------- Achievements ---------- */
+.profile-badges-count {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--accent-cyan);
+  white-space: nowrap;
+}
+
+.profile-badges-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.9rem;
+}
+
+.profile-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  padding: 1rem;
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  opacity: 0.55;
+  transition: opacity 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.profile-badge.earned {
+  opacity: 1;
+  border-color: rgba(34, 211, 238, 0.35);
+  background: linear-gradient(160deg, rgba(34, 211, 238, 0.08), var(--bg-elevated));
+}
+
+.profile-badge:hover {
+  transform: translateY(-2px);
+}
+
+.profile-badge-icon {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  color: var(--accent-cyan);
+  background: rgba(34, 211, 238, 0.1);
+}
+
+.profile-badge:not(.earned) .profile-badge-icon {
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.profile-badge-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--text-primary);
+}
+
+.profile-badge-desc {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* ---------- Current roadmap card ---------- */
+.profile-roadmap-goal {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 0.8rem;
+  color: var(--text-primary);
+}
+
+.profile-roadmap-bar {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.profile-roadmap-fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan));
+  border-radius: 999px;
+  transition: width 0.6s ease;
+}
+
+.profile-roadmap-caption {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  margin: 0.6rem 0 0;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Account card ---------- */
+.profile-account-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.profile-account-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.86rem;
+}
+
+.profile-account-list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.profile-account-list li span:first-child {
+  color: var(--text-muted);
+}
+
+.profile-account-list li span:last-child {
+  color: var(--text-primary);
+  font-weight: 500;
+  text-align: right;
+  max-width: 60%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 991px) {
+  .profile-bento {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "badges"
+      "roadmap"
+      "account";
+  }
+
+  .stat-path {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .stat-node {
+    min-width: 45%;
+    flex: none;
+  }
+
+  .stat-connector {
+    display: none;
+  }
+
+  .profile-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .profile-hero-cta {
+    align-self: stretch;
+  }
+}
+
+@media (max-width: 575px) {
+  .stat-node {
+    min-width: 100%;
+  }
+
+  .profile-badges-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Focus states ---------- */
+.profile-page a:focus-visible,
+.profile-page button:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-page * {
+    transition: none !important;
+  }
+}

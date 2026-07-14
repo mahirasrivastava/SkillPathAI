@@ -1,0 +1,179 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap");
+
+/* =========================================================
+   SkillPath AI — Global Design Tokens
+   One source of truth for color, type & surface styles so
+   every page (marketing + app) shares the same look & feel.
+   ========================================================= */
+:root {
+  --bg: #0a1230;
+  --bg-elevated: #0f1b40;
+  --surface: #121f4a;
+  --surface-hover: #17275a;
+  --border: rgba(255, 255, 255, 0.08);
+  --text-primary: #f3f6fc;
+  --text-muted: #8b98c4;
+  --accent-blue: #3b6fed;
+  --accent-cyan: #22d3ee;
+  --accent-amber: #f5b85c;
+  --accent-green: #34d399;
+  --accent-purple: #a78bfa;
+  --accent-red: #f87171;
+
+  --font-display: "Space Grotesk", "Inter", sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --page-gradient:
+    radial-gradient(circle at 80% 5%, rgba(34, 211, 238, 0.14), transparent 42%),
+    radial-gradient(circle at 10% 15%, rgba(59, 111, 237, 0.16), transparent 45%),
+    var(--bg);
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--page-gradient);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+a {
+  color: inherit;
+}
+
+/* ---------- Shared buttons (Bootstrap overrides) ---------- */
+.btn {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.88rem;
+  border-radius: 10px;
+  padding: 0.55rem 1.2rem;
+  transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease;
+  border: 1px solid transparent;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-outline-light {
+  border-color: var(--border);
+  color: var(--text-primary);
+  background: transparent;
+}
+
+.btn-outline-light:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, var(--accent-blue), #5b8def);
+  color: #fff;
+  border: none;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+  color: #fff;
+}
+
+.btn-success {
+  background: var(--accent-cyan);
+  border: none;
+  color: #052430;
+}
+
+.btn-success:hover {
+  opacity: 0.9;
+  color: #052430;
+}
+
+.btn-light {
+  background: rgba(255, 255, 255, 0.9);
+  color: #0a1230;
+  border: none;
+}
+
+.btn-light:hover {
+  background: #fff;
+  color: #0a1230;
+}
+
+/* ---------- Shared form controls ---------- */
+.form-control,
+.form-select {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  border-radius: 10px;
+  padding: 0.65rem 0.9rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background: var(--bg-elevated);
+  border-color: var(--accent-blue);
+  color: var(--text-primary);
+  box-shadow: 0 0 0 3px rgba(59, 111, 237, 0.2);
+}
+
+.form-control::placeholder {
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+.form-label {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 0.35rem;
+}
+
+/* ---------- Shared card ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  color: var(--text-primary);
+}
+
+/* ---------- Shared surface panel ---------- */
+.sp-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+/* ---------- Focus states ---------- */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
